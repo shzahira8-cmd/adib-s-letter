@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Story ♡</title>
+<style>
+:root{--ink:#59434b;--rose:#c77b91;--pink:#f6dfe5;--cream:#fffaf4;--lilac:#e9e2f3;--sage:#dfe9dc;--gold:#c69c63}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.7}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#d7b7bd .7px,transparent .7px);background-size:15px 15px;z-index:-1}
+nav{position:sticky;top:0;background:#fffaf4eF;backdrop-filter:blur(10px);display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px;z-index:5;border-bottom:1px solid #ecdde0}
+nav a{color:var(--rose);text-decoration:none;font-size:.9rem}
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding:50px 20px;background:linear-gradient(145deg,#f8e7e9,#fffaf4 55%,#eee8f4)}
+.hero-inner{max-width:720px}.eyebrow{letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-size:.75rem}
+h1{font-size:clamp(3rem,9vw,6rem);line-height:1.02;margin:15px 0;color:#a85f79;font-weight:normal}
+h2{font-size:2rem;color:#a85f79;font-weight:normal;margin:0 0 12px}
+h3{color:#a85f79;font-weight:normal;font-size:1.35rem;margin-bottom:4px}
+.hero p{font-size:1.1rem}.heart{font-size:2rem;color:#c77b91}.button{display:inline-block;background:#b96f86;color:white;padding:11px 22px;border-radius:30px;text-decoration:none;margin-top:18px}
+section{padding:76px 20px;max-width:980px;margin:auto}.intro{text-align:center;max-width:700px}
+.note{background:#fff;border:1px solid #ead9dd;border-radius:18px;padding:24px;box-shadow:0 8px 25px #73545a0c}
+.timeline{position:relative;margin:35px auto;max-width:760px}.timeline:before{content:"";position:absolute;left:18px;top:5px;bottom:5px;width:2px;background:#e7c5ce}
+.event{position:relative;padding:0 0 28px 58px}.event:before{content:"♡";position:absolute;left:5px;top:0;background:var(--cream);color:var(--rose);font-size:1.5rem}
+.date{font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:#b77b8b}
+.tag{display:inline-block;background:#f6e6e9;padding:3px 10px;border-radius:20px;font-size:.78rem;color:#9d6075}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:25px}
+.memory{background:#fff;border:1px solid #ecdde0;border-radius:14px;padding:20px;transform:rotate(-.5deg)}
+.memory:nth-child(even){transform:rotate(.7deg);background:#fffdfb}
+.memory .symbol{font-size:2rem}
+.gallery-placeholder{border:1px dashed #d9b8c1;border-radius:16px;padding:30px;text-align:center;background:#fff9fa;color:#98717b}
+.letter-wrap{max-width:820px;margin:30px auto;display:grid;gap:34px}
+.letter-page{position:relative;overflow:hidden;background:#fffdf8;border:1px solid #eadbd2;padding:clamp(28px,6vw,58px);margin:0;box-shadow:0 14px 35px #6a485016;min-height:700px}
+.letter-page:before{content:"";position:absolute;inset:13px;border:1px dashed #e7cbd0;pointer-events:none}
+.letter-page:after{content:"♡";position:absolute;right:27px;bottom:14px;color:#dba9b7;font-size:42px;transform:rotate(12deg);pointer-events:none}
+.letter-page:nth-child(1){background:linear-gradient(135deg,#fffdf8 0 72%,#f8e9ed 72% 100%)}
+.letter-page:nth-child(2){background:linear-gradient(135deg,#fffdf8 0 72%,#eee9f5 72% 100%)}
+.letter-page:nth-child(3){background:linear-gradient(135deg,#fffdf8 0 72%,#eaf0e5 72% 100%)}
+.letter-page p{position:relative;z-index:1}
+.letter-page p:not(.signature){line-height:1.95}
+.letter-title{text-align:center;color:#b16d83;font-size:1.8rem;position:relative;z-index:1;margin:8px 0 28px}
+.letter-tape{position:absolute;top:8px;left:calc(50% - 42px);width:84px;height:23px;background:#e8c1ca;opacity:.75;transform:rotate(-4deg);z-index:2}
+.letter-page:nth-child(2) .letter-tape{background:#d9cdea;transform:rotate(3deg)}
+.letter-page:nth-child(3) .letter-tape{background:#d5e2cd;transform:rotate(-2deg)}
+.letter-sticker{position:absolute;right:34px;top:38px;font-size:28px;transform:rotate(12deg);z-index:1}
+.letter-page .page-number{position:absolute;left:30px;bottom:22px;font:10px Arial,sans-serif;letter-spacing:2px;color:#ae8792;z-index:2}
+.letter-page .margin-note{position:relative;z-index:1;text-align:center;font-style:italic;color:#b17a8b;font-size:.92rem;margin:20px 0}
+.signature{font-style:italic;color:#a85f79;font-size:1.2rem}
+.future{text-align:center;background:linear-gradient(135deg,#f6e4e8,#f1edf7);border-radius:24px;padding:35px}
+footer{text-align:center;padding:35px 15px;color:#a77b86;font-size:.9rem}
+.small{font-size:.9rem;color:#8d747b}
+@media print{nav,.button{display:none}.letter-wrap{display:block}.letter-page{page-break-after:always;break-after:page;box-shadow:none;min-height:0;margin:0;border:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.letter-page:after{display:none}body{background:white}section{padding:15px}}
+</style>
+</head>
+<body>
+<nav><a href="#beginning">Beginning</a><a href="#timeline">Our Timeline</a><a href="#little-things">Little Things</a><a href="#letter">Love Letter</a><a href="#future">Our Future</a></nav>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">a little scrapbook of us · MT25</div>
+  <div class="heart">♡</div>
+  <h1>Our Little<br>Love Story</h1>
+  <p>It started with a food committee, turned into badminton evenings,<br>and somehow became my favourite story.</p>
+  <p class="small">18 July 2026 — and every chapter after that</p>
+  <a class="button" href="#beginning">Open our story ♡</a>
+ </div>
+</header>
+<section id="beginning" class="intro">
+ <div class="eyebrow">chapter one</div><h2>An Unexpected Beginning</h2>
+ <p>Who would have thought that being part of the same food committee for our MT25 batch staycation would lead to something this special?</p>
+ <div class="note"><p>On <strong>18 July 2026</strong>, we started chatting. You told me about your past love story, and that little conversation became the beginning of a whole new chapter — ours.</p></div>
+</section>
+<section id="timeline">
+ <div class="intro"><div class="eyebrow">chapter by chapter</div><h2>Our Timeline</h2><p>Little moments that slowly became big memories.</p></div>
+ <div class="timeline">
+  <article class="event"><div class="date">18 July 2026</div><h3>The First Conversation</h3><p>We got closer while being food committee members for the MT25 batch staycation. Our chat began, and you shared a part of your past with me.</p></article>
+  <article class="event"><div class="date">The days that followed</div><h3>Badminton Evenings</h3><p>We started playing badminton together almost every evening. It was just a game at first, but those little after-class moments became something I looked forward to.</p></article>
+  <article class="event"><div class="date">16 August 2026</div><h3>Our First Outing</h3><p>Our first time going out together was when we picked Marsya and Amy up from the airport. A simple day, but one worth keeping.</p></article>
+  <article class="event"><div class="date">15 October 2026</div><h3>You Came All the Way</h3><p>During mid-semester break, you rented a car and drove from Samarahan to Matang, Kuching because you didn't want me to drive. That thoughtful little act meant more than you probably knew.</p></article>
+  <article class="event"><div class="date">15 November 2026</div><h3>Your 19th Birthday</h3><p>We celebrated your birthday at Jong's Crocodile Farm. I gave you a birthday present — but you surprised me too! You got me the Barbie × Lovito watch from my wishlist and a cute cat plushie. I still love how you remembered what I wanted.</p></article>
+  <article class="event"><div class="date">24 November 2026</div><h3>The Day We Became Us</h3><p>After three months of getting to know each other, we officially became a couple. From a shared responsibility to a shared story. My favourite plot twist. ♡</p></article>
+ </div>
+</section>
+<section id="little-things">
+ <div class="intro"><div class="eyebrow">the little details</div><h2>Little Things I Want to Keep</h2><p>Because love lives in the small things, too.</p></div>
+ <div class="grid">
+  <div class="memory"><div class="symbol">🏸</div><h3>Our badminton time</h3><p>Those evenings when a simple game became our little routine.</p></div>
+  <div class="memory"><div class="symbol">⌚</div><h3>The wishlist surprise</h3><p>A Barbie × Lovito watch and a cat plushie — you really paid attention.</p></div>
+  <div class="memory"><div class="symbol">🐊</div><h3>Your birthday date</h3><p>Celebrating your 19th birthday together at Jong's Crocodile Farm.</p></div>
+  <div class="memory"><div class="symbol">💗</div><h3>Our names for each other</h3><p>I call you <strong>sayang</strong> and <strong>baby</strong>.<br>You call me <strong>my love, sayang, baby, manja</strong> and <strong>cute girl</strong>.</p></div>
+ </div>
+ <div class="gallery-placeholder" style="margin-top:25px"><strong>📷 Our photo corner</strong><br>Add your favourite pictures here when you edit the website.<br><span class="small">Replace this box with your badminton, birthday and outing photos.</span></div>
+</section>
+<section id="letter">
+ <div class="intro"><div class="eyebrow">from my heart to yours</div><h2>A Letter for My Baby</h2><p>Three little pages, for the person who became one of my favourite parts of life.</p></div>
+ <div class="letter-wrap">
+  <article class="letter-page">
+   <div class="letter-tape"></div><div class="letter-sticker">🌷</div><div class="page-number">OUR STORY · 01 / 03</div>
+   <div class="letter-title">My Love, My Baby ♡</div>
+   <div class="margin-note">“It all began with a little hello…”</div>
+   <p>Sayang,</p>
+   <p>Sometimes I think about how unexpectedly everything started. We were just two people doing our part as the food committee for the MT25 batch staycation. I never knew that a simple responsibility would lead me to someone who would become so special to me.</p>
+   <p>Our first chat on 18 July 2026 was just the beginning. You told me about your past love story, and little by little, we started learning about each other. Then came our badminton evenings. What seemed like an ordinary activity slowly became something I looked forward to every day. I guess the best memories do not always begin with grand plans. Sometimes, they begin with a simple “jom main badminton”.</p>
+   <p>I still remember our first outing on 16 August, when we went to pick Marsya and Amy up from the airport. I remember 15 October too, when you rented a car and drove all the way from Samarahan to Matang because you did not want me to drive. It may have seemed like a small thing to you, but to me, it showed how thoughtful you could be.</p>
+   <p>And somehow, all those little moments brought us here — to us.</p>
+   <p class="signature">With all my love, ♡</p>
+  </article>
+  <article class="letter-page">
+   <div class="letter-tape"></div><div class="letter-sticker">🎀</div><div class="page-number">OUR STORY · 02 / 03</div>
+   <div class="letter-title">The Little Things Mean a Lot</div>
+   <div class="margin-note">“The smallest moments become the biggest memories.”</div>
+   <p>Baby,</p>
+   <p>One of my favourite memories is your 19th birthday on 15 November. Our day at Jong's Crocodile Farm was already special because I got to celebrate you. I was happy to give you your birthday present, but I honestly did not expect you to surprise me too.</p>
+   <p>You gave me the Barbie × Lovito watch from my wishlist and a cat plushie! You remembered the things I liked, and that made the gifts even more meaningful. It was never just about the watch or the plushie. It was the feeling of being listened to, remembered and cared for. I hope you know how much that meant to me.</p>
+   <p>Then came 24 November 2026 — the day we officially became a couple after three months of getting to know each other. I love that our story had time to grow before we called it ours. We went from being part of the same committee, to chatting, playing badminton, going out, celebrating birthdays, and finally choosing to be together.</p>
+   <p>I know we will not have perfect days all the time. There may be misunderstandings, busy days, tired days and moments when things feel difficult. But I hope we keep choosing to understand each other, communicate honestly and make room for one another.</p>
+   <p>Thank you for being my sayang and my baby. I hope I can be a safe place for you, just as I hope you will always feel that you can be yourself with me.</p>
+   <p class="signature">Your girl, always cheering for you. ♡</p>
+  </article>
+  <article class="letter-page">
+   <div class="letter-tape"></div><div class="letter-sticker">💍</div><div class="page-number">OUR STORY · 03 / 03</div>
+   <div class="letter-title">A Future I Hope We Share</div>
+   <div class="margin-note">“Here’s to all the chapters still waiting for us.”</div>
+   <p>My Baby Boy,</p>
+   <p>When I think about the future, I do not only imagine dates, gifts or cute pictures together. I imagine two people growing side by side. I hope we get to achieve our dreams together, support each other through our studies and become the teachers we have worked so hard to be.</p>
+   <p>I hope we get to stand proudly in our own classrooms one day, knowing how far we have come. I hope we celebrate each other's little victories, encourage each other when things get hard and never make the other person feel alone in chasing a dream.</p>
+   <p>And if life allows it, I hope one day we get to marry each other. Not because every chapter will be easy, but because we have learned to love with patience, respect, loyalty and kindness. I hope we build a home where we can laugh about our old badminton evenings, remember how we first started talking, and tell our future selves that we really did grow through life together.</p>
+   <p>For now, let's take things one day at a time. Let's study hard, become better people, keep making memories and keep choosing each other. We are still young, and there is so much for us to learn and achieve. I do not need us to have everything figured out today. I just hope we keep walking towards our dreams with love and understanding.</p>
+   <p>From a food committee to my favourite person. From 18 July to 24 November, and to all the days still waiting for us.</p>
+   <p>Thank you for being part of my story, sayang.</p>
+   <p class="signature">I love you, my love. ♡</p>
+  </article>
+ </div>
+ <p class="small" style="text-align:center">Tip: Use your browser's Print option → Save as PDF to keep the three-page letter.</p>
+</section>
+<section id="future">
+ <div class="future"><div class="eyebrow">our next chapters</div><h2>One Day, Together</h2>
+  <p>To achieve our dreams. To become teachers together. To keep growing, learning and supporting each other. And, if it is written for us, to marry each other and build a beautiful life.</p>
+  <div class="heart">♡</div><p><strong>Our story is still being written.</strong></p>
+  <p class="small">24 November 2026 · The beginning of us</p>
+ </div>
+</section>
+<footer>Made with love, for Adib ♡<br><span class="small">A little reminder that our favourite memories are still ahead of us.</span></footer>
+</body>
+</html>
